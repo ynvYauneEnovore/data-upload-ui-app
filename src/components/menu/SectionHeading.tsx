@@ -3,8 +3,8 @@ import { SectionHeading as SectionHeadingProps } from "./models/SectionHeading.i
 
 const SectionHeading: React.FC<SectionHeadingProps> = ({ title }) => {
   return (
-    <div className="menu-item pt-2.25 pb-px">
-      <span className="menu-heading uppercase pl-[10px] pr-[10px] text-2sm font-semibold text-blue-50">
+    <div className="menu-item pt-3 pb-1">
+      <span className="menu-heading uppercase px-2.5 text-[11px] tracking-wider font-medium text-neutral-500">
         {title}
       </span>
     </div>

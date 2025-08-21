@@ -62,6 +62,9 @@ function Sidebar() {
 
   useEffect(() => {
     localStorage.setItem("sidebarCollapsed", JSON.stringify(collapsed));
+    try {
+      window.dispatchEvent(new Event("sidebar-toggle"));
+    } catch {}
   }, [collapsed]);
 
   const handleToggle = (stateKey: keyof MenuState) => {
@@ -83,7 +86,7 @@ function Sidebar() {
   return (
     <>
       <div
-        className={`fixed left-0 top-0 bottom-0 z-20 hidden lg:flex w-72 flex-col items-stretch shrink-0 bg-neutral-950 text-neutral-200 border-r border-neutral-800 shadow-xl shadow-black/30 transform transition-transform duration-300 ${
+        className={`fixed left-0 top-0 bottom-0 z-40 hidden lg:flex w-72 flex-col items-stretch shrink-0 bg-neutral-100 text-neutral-800 border-r border-neutral-200 dark:bg-neutral-950 dark:text-neutral-200 dark:border-neutral-800 shadow-xl shadow-black/30 transform transition-transform duration-300 ${
           collapsed ? "-translate-x-full" : "translate-x-0"
         }`}
         aria-hidden={collapsed}
@@ -151,7 +154,7 @@ function Sidebar() {
           type="button"
           onClick={() => setCollapsed(false)}
           aria-label="Open sidebar"
-          className="hidden lg:inline-flex fixed left-3 top-4 z-20 h-9 w-9 items-center justify-center rounded-md border border-neutral-800 bg-neutral-900 text-neutral-300 hover:bg-neutral-800 hover:text-white shadow"
+          className="hidden lg:inline-flex fixed left-3 top-4 z-40 h-9 w-9 items-center justify-center rounded-md border border-neutral-300 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 hover:text-inherit shadow"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

@@ -22,7 +22,6 @@ export default function DashboardLayout() {
         setSidebarCollapsed(raw ? JSON.parse(raw) : false);
       } catch {}
     };
-    // Initial sync and subscribe to sidebar toggle events
     syncFromStorage();
     window.addEventListener("sidebar-toggle", syncFromStorage);
     return () => window.removeEventListener("sidebar-toggle", syncFromStorage);
@@ -34,18 +33,19 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="antialiased flex min-h-screen w-full bg-neutral-50 text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
+    <>
       <Sidebar />
-      <div className={`flex flex-col flex-1 transition-[padding] duration-300 ${contentPaddingClass}`}>
+      <div
+        className={`min-h-screen flex flex-col flex-1 transition-[padding] duration-300 ${contentPaddingClass}`}
+      >
         <Header />
-        <main className="flex-1 pt-6" role="main">
+        <main className="flex-1 pt-6 transition-colors" role="main">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Outlet />
           </div>
         </main>
         <Footer />
       </div>
-      <SearchModal />
-    </div>
+    </>
   );
 }

@@ -37,7 +37,7 @@ export default function DashboardHome() {
 		background-image: url('media/images/2600x1600/bg-3-dark.png');
 	}
           </style> */}
-                <div className="card flex-col justify-between gap-6 h-full bg-cover bg-[right_top_-1.7rem] bg-no-repeat channel-stats-bg">
+                <div className="card flex-col justify-between gap-6 h-full bg-white border border-neutral-200 dark:border-neutral-800 shadow-sm bg-cover bg-[right_top_-1.7rem] bg-no-repeat channel-stats-bg">
                   <img
                     alt=""
                     className="w-7 mt-4 ms-5"
@@ -52,7 +52,7 @@ export default function DashboardHome() {
                     </span>
                   </div>
                 </div>
-                <div className="card flex-col justify-between gap-6 h-full bg-cover bg-[right_top_-1.7rem] bg-no-repeat channel-stats-bg">
+                <div className="card flex-col justify-between gap-6 h-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm bg-cover bg-[right_top_-1.7rem] bg-no-repeat channel-stats-bg">
                   <img
                     alt=""
                     className="w-7 mt-4 ms-5"
@@ -113,7 +113,7 @@ export default function DashboardHome() {
 		background-image: url('media/images/2600x1600/2-dark.png');
 	}
          </style> */}
-              <div className="card h-full h-full">
+              <div className="card h-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
                 <div className="card-body p-10 bg-[length:80%] [background-position:175%_25%] bg-no-repeat entry-callout-bg">
                   <div className="flex flex-col justify-center gap-4">
                     <div className="flex -space-x-2">
@@ -172,7 +172,7 @@ export default function DashboardHome() {
 
           <div className="grid lg:grid-cols-3 gap-5 lg:gap-7.5 items-stretch">
             <div className="lg:col-span-1">
-              <div className="card h-full">
+              <div className="card h-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
                 <div className="card-header">
                   <h3 className="card-title">Highlights</h3>
                   <div className="menu" data-menu="true">

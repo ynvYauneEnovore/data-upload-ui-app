@@ -9,18 +9,21 @@ const MenuItem: React.FC<MenuItemProps> = ({ title, to, end = false }) => {
         to={to}
         end={end}
         className={({ isActive }) =>
-          `menu-link gap-[14px] pl-[10px] pr-[10px] py-[8px] border ${
+          `flex items-center gap-2.5 px-2.5 py-2 rounded-md transition-colors ${
             isActive
-              ? "rounded-lg bg-secondary-active dark:bg-gray-800 dark:border-gray-700 text-blue-800 dark:text-gray-200 font-semibold"
-              : "border-transparent text-blue-50 hover:bg-[#4c7fbd] dark:hover:bg-coal-300 dark:hover:text-blue-50 hover:rounded-lg dark:hover:border-gray-100"
+              ? "bg-neutral-200 text-neutral-900 dark:bg-neutral-800 dark:text-white"
+              : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
           }`
         }
         tabIndex={0}
       >
-        <span className="menu-bullet flex w-[6px] relative before:absolute before:top-0 before:size-[6px] before:rounded-full before:-translate-x-1/2 before:-translate-y-1/2 menu-item-active:before:bg-emerald-50 menu-item-hover:before:bg-emerald-50"></span>
-        <span className="menu-title text-sm font-semibold menu-item-active:text-blue-800 menu-item-active:font-semibold">
-          {title}
-        </span>
+        {({ isActive }) => (
+          <>
+            <span className="menu-bullet hidden w-1 h-1 rounded-full bg-current/60"></span>
+            <span className={isActive ? "text-neutral-900 dark:text-white" : "text-neutral-400"}>•</span>
+            <span className="menu-title text-sm font-medium">{title}</span>
+          </>
+        )}
       </NavLink>
     </div>
   );

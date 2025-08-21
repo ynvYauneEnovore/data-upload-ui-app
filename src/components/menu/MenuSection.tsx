@@ -15,22 +15,22 @@ const MenuSection: React.FC<MenuSectionProps> = ({
       data-menu-item-trigger="click"
     >
       <div
-        className="menu-link flex items-center grow cursor-pointer border border-transparent gap-[10px] pl-[10px] pr-[10px] py-[6px]"
+        className="menu-link flex items-center grow cursor-pointer gap-2.5 px-2.5 py-2 rounded-md transition-colors text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
         tabIndex={0}
       >
-        <span className="menu-icon items-start text-blue-50 dark:text-gray-400 w-[20px]">
+        <span className="menu-icon items-start w-[20px] text-neutral-400 dark:text-neutral-400">
           <i className={`ki-filled ${icon} text-lg`}></i>
         </span>
-        <span className="menu-title text-sm font-semibold text-blue-50 menu-item-active:text-primary menu-link-hover:text-blue-50 relative group">
+        <span className="menu-title text-sm font-medium relative group">
           {title}
-          <span className="absolute bottom-0 left-0 block w-0 h-[2px] bg-emerald-50 transition-all duration-300 group-hover:w-full"></span>
+          <span className="absolute bottom-0 left-0 block w-0 h-px bg-neutral-900/30 dark:bg-white/30 transition-all duration-300 group-hover:w-full"></span>
         </span>
-        <span className="menu-arrow text-gray-400 w-[20px] shrink-0 justify-end ml-1 mr-[-10px]">
+        <span className="menu-arrow w-[20px] shrink-0 justify-end ml-auto text-neutral-500 dark:text-neutral-500">
           <i className="ki-filled ki-plus text-2xs menu-item-show:hidden"></i>
           <i className="ki-filled ki-minus text-2xs hidden menu-item-show:inline-flex"></i>
         </span>
       </div>
-      <div className="menu-accordion gap-0.5 pl-[10px] relative before:absolute before:left-[20px] before:top-0 before:bottom-0 before:border-l before:border-gray-200">
+      <div className="menu-accordion gap-1 pl-2">
         {children}
       </div>
     </div>

@@ -597,41 +597,5 @@ export default {
 			}
 		})
 	},
-	plugins: [
-		require('./src/metronic/core/plugins/plugin'),
-		require('./src/metronic/core/plugins/components/theme'),
-		require('./src/metronic/core/plugins/components/breakpoints'),
-		require('./src/metronic/core/plugins/components/typography'),
-		require('./src/metronic/core/plugins/components/menu'),
-		require('./src/metronic/core/plugins/components/dropdown'),
-		require('./src/metronic/core/plugins/components/accordion'),
-		require('./src/metronic/core/plugins/components/input'),
-		require('./src/metronic/core/plugins/components/input-group'),
-		require('./src/metronic/core/plugins/components/select'),
-		require('./src/metronic/core/plugins/components/textarea'),
-		require('./src/metronic/core/plugins/components/file-input'),
-		require('./src/metronic/core/plugins/components/switch'),
-		require('./src/metronic/core/plugins/components/checkbox'),
-		require('./src/metronic/core/plugins/components/radio'),
-		require('./src/metronic/core/plugins/components/range'),
-		require('./src/metronic/core/plugins/components/container'),
-		require('./src/metronic/core/plugins/components/image-input'),
-		require('./src/metronic/core/plugins/components/modal'),
-		require('./src/metronic/core/plugins/components/drawer'),
-		require('./src/metronic/core/plugins/components/tooltip'),
-		require('./src/metronic/core/plugins/components/popover'),
-		require('./src/metronic/core/plugins/components/btn'),
-		require('./src/metronic/core/plugins/components/btn-group'),
-		require('./src/metronic/core/plugins/components/tabs'),
-		require('./src/metronic/core/plugins/components/pagination'),
-		require('./src/metronic/core/plugins/components/card'),
-		require('./src/metronic/core/plugins/components/table'),
-		require('./src/metronic/core/plugins/components/badge'),
-		require('./src/metronic/core/plugins/components/rating'),
-		require('./src/metronic/core/plugins/components/scrollable'),
-		require('./src/metronic/core/plugins/components/progress'),
-		require('./src/metronic/core/plugins/components/apexcharts'),
-		require('./src/metronic/core/plugins/components/leaflet')
-	]
+	plugins: []
 }
-

@@ -15,33 +15,24 @@ const StandaloneMenuItem: React.FC<StandaloneMenuItemProps> = ({
       <NavLink
         to={to}
         end={end}
-        className={({ isActive }) =>
-          `menu-label gap-[10px] pl-[10px] pr-[10px] py-[6px] border ${
-            isActive
-              ? "rounded-lg bg-secondary-active dark:bg-gray-800 dark:border-gray-700 text-danger-800 dark:text-gray-200"
-              : "border-transparent text-blue-50 hover:bg-[#B7402A] dark:hover:bg-coal-300 hover:text-white dark:hover:text-white dark:hover:border-gray-100 hover:rounded-lg"
-          }`
-        }
+        className={({ isActive }) => [
+          "menu-label flex items-center gap-3 px-2.5 py-2 rounded-md transition-colors",
+          isActive
+            ? "bg-neutral-200 text-neutral-900 dark:bg-neutral-800 dark:text-white"
+            : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white",
+        ].join(" ")}
         tabIndex={0}
       >
         {({ isActive }) => (
           <>
-            <span
-              className={`menu-icon items-start w-[20px] transition-all duration-300 ${
-                isActive
-                  ? "text-[#D94F38] dark:text-gray-200"
-                  : "text-blue-50 dark:text-gray-400"
-              }`}
-            >
+            <span className={`menu-icon items-start w-[20px] transition-colors ${
+              isActive ? "text-neutral-900 dark:text-white" : "text-neutral-400"
+            }`}>
               <i className={`ki-filled ${icon} text-lg`}></i>
             </span>
-            <span
-              className={`menu-title text-sm font-semibold ${
-                isActive
-                  ? "text-[#D94F38] dark:text-gray-200"
-                  : "text-blue-50 dark:text-gray-400"
-              }`}
-            >
+            <span className={`menu-title text-sm font-medium ${
+              isActive ? "text-neutral-900 dark:text-white" : ""
+            }`}>
               {title}
             </span>
           </>
@@ -49,6 +40,7 @@ const StandaloneMenuItem: React.FC<StandaloneMenuItemProps> = ({
       </NavLink>
     </div>
   );
-};
+}
+;
 
 export default StandaloneMenuItem;
