@@ -1,20 +1,17 @@
 import { Outlet } from "react-router-dom";
-import { useEffect } from "react";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SearchModal from "../components/SearchModal";
-import KTComponent from "../metronic/core";
-import KTLayout from "../metronic/app/layouts/demo1";
 
 export default function DashboardLayout() {
   return (
-    <div className="antialiased flex h-full demo1 sidebar-fixed header-fixed bg-[#fefefe] dark:bg-coal-500">
+    <div className="antialiased flex min-h-screen w-full bg-neutral-50 text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
       <Sidebar />
-      <div className="wrapper flex grow flex-col">
+      <div className="flex flex-col flex-1 lg:pl-72 transition-[padding] duration-300">
         <Header />
-        <main className="grow content pt-5" id="content" role="content">
-          <div className="container-fixed" id="content_container">
+        <main className="flex-1 pt-6" role="main">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Outlet />
           </div>
         </main>

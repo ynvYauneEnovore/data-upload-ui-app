@@ -39,6 +39,11 @@ function Sidebar() {
     return state;
   });
 
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    const saved = localStorage.getItem("sidebarCollapsed");
+    return saved ? JSON.parse(saved) : false;
+  });
+
   useEffect(() => {
     const shouldConfigOpen =
       currentPath.startsWith("/staffs") ||
@@ -83,6 +88,10 @@ function Sidebar() {
     localStorage.setItem("sidebarSales", JSON.stringify(shouldSales));
   }, [currentPath]);
 
+  useEffect(() => {
+    localStorage.setItem("sidebarCollapsed", JSON.stringify(collapsed));
+  }, [collapsed]);
+
   const handleToggle = (stateKey: keyof MenuState) => {
     setMenuState((prevState) => {
       const newState = {
@@ -100,33 +109,21 @@ function Sidebar() {
   };
 
   return (
-    <div
-      className="sidebar dark:bg-coal-600 bg-[#D94F38] border-r border-r-gray-200 dark:border-r-coal-100 fixed top-0 bottom-0 z-20 hidden lg:flex flex-col items-stretch shrink-0"
-      data-drawer="true"
-      data-drawer-class="drawer drawer-start top-0 bottom-0"
-      data-drawer-enable="true|lg:false"
-      id="sidebar"
-    >
-      <SidebarHeader />
+    <>
+      <div
+        className={`fixed left-0 top-0 bottom-0 z-20 hidden lg:flex w-72 flex-col items-stretch shrink-0 bg-neutral-950 text-neutral-200 border-r border-neutral-800 shadow-xl shadow-black/30 transform transition-transform duration-300 ${collapsed ? "-translate-x-full" : "translate-x-0"}`}
+        aria-hidden={collapsed}
+      >
+        <SidebarHeader onToggle={() => setCollapsed((c) => !c)} collapsed={collapsed} />
 
       <div
-        className="sidebar-content flex grow shrink-0 py-5 pr-2"
-        id="sidebar_content"
+        className="flex grow shrink-0 py-5 pr-3 overflow-y-auto"
       >
         <div
-          className="scrollable-y-hover grow shrink-0 flex pl-2 lg:pl-5 pr-1 lg:pr-3"
-          data-scrollable="true"
-          data-scrollable-dependencies="#sidebar_header"
-          data-scrollable-height="auto"
-          data-scrollable-offset="0px"
-          data-scrollable-wrappers="#sidebar_content"
-          id="sidebar_scrollable"
+          className="grow shrink-0 flex pl-2 lg:pl-5 pr-1 lg:pr-3 overflow-y-auto"
         >
           <div
-            className="menu flex flex-col grow gap-0.5"
-            data-menu="true"
-            data-menu-accordion-expand-all="false"
-            id="sidebar_menu"
+            className="flex flex-col grow gap-1"
           >
             {menuData.sections.map((section, sectionIndex) => (
               <React.Fragment key={`section-${sectionIndex}`}>
@@ -175,7 +172,20 @@ function Sidebar() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+      {collapsed && (
+        <button
+          type="button"
+          onClick={() => setCollapsed(false)}
+          aria-label="Open sidebar"
+          className="hidden lg:inline-flex fixed left-3 top-4 z-20 h-9 w-9 items-center justify-center rounded-md border border-neutral-800 bg-neutral-900 text-neutral-300 hover:bg-neutral-800 hover:text-white shadow"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+            <path fillRule="evenodd" d="M14.47 4.47a.75.75 0 010 1.06L9.94 10l4.53 4.47a.75.75 0 11-1.06 1.06l-5-4.93a.75.75 0 010-1.06l5-4.93a.75.75 0 011.06 0z" clipRule="evenodd" />
+          </svg>
+        </button>
+      )}
+    </>
   );
 }
 

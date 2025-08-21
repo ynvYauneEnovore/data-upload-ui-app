@@ -7,10 +7,10 @@ import KTLayout from "./metronic/app/layouts/demo1";
 import { useEffect } from "react";
 
 export default function App() {
-  useEffect(() => {
-    KTComponent.init();
-    KTLayout.init();
-  }, []);
+  // useEffect(() => {
+  //   KTComponent.init();
+  //   KTLayout.init();
+  // }, []);
 
   return (
     <BrowserRouter>
