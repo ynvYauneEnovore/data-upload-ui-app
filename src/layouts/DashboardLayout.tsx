@@ -9,7 +9,7 @@ import KTLayout from "../metronic/app/layouts/demo1";
 
 export default function DashboardLayout() {
   return (
-    <>
+    <div className="antialiased flex h-full demo1 sidebar-fixed header-fixed bg-[#fefefe] dark:bg-coal-500">
       <Sidebar />
       <div className="wrapper flex grow flex-col">
         <Header />
@@ -21,6 +21,6 @@ export default function DashboardLayout() {
         <Footer />
       </div>
       <SearchModal />
-    </>
+    </div>
   );
 }

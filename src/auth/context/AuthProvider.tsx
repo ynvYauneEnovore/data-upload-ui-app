@@ -7,6 +7,7 @@ import {
 } from "react";
 import * as authApi from "../../api/auth.service";
 import { User, Credentials, RegisterData } from "../types";
+import { toast } from "react-hot-toast";
 
 interface AuthContextValue {
   user: User | null;
@@ -48,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function logout() {
     await authApi.logout();
+    toast.success("Cierre de sesión exitoso");
     setUser(null);
   }
 
