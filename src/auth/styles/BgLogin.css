@@ -1,0 +1,6 @@
+.branded-bg {
+  background-image: url("media/all/1.png");
+}
+.dark .branded-bg {
+  background-image: url("media/images/2600x1600/bg-3-dark.png");
+}
