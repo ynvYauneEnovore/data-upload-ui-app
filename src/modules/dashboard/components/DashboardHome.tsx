@@ -1,4 +1,18 @@
+import React, { useRef } from "react";
+import { Button } from "primereact/button";
+import { Toast } from "primereact/toast";
+
 export default function DashboardHome() {
+  const toast = useRef(null);
+
+  const showSuccess = () => {
+    toast.current.show({
+      severity: "success",
+      summary: "Success",
+      detail: "Message Content",
+    });
+  };
+
   return (
     <main className="grow content pt-5" id="content" role="content">
       <div className="container-fixed" id="content_container"></div>
@@ -23,6 +37,9 @@ export default function DashboardHome() {
           </div>
         </div>
       </div>
+
+      <Toast ref={toast} />
+      <Button label="Success" severity="success" onClick={showSuccess} />
 
       <div className="container-fixed">
         <div className="grid gap-5 lg:gap-7.5">

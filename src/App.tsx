@@ -5,8 +5,8 @@ import { Toaster } from "react-hot-toast";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Toaster position="top-right" reverseOrder={false} />
+    <BrowserRouter>    
+      <Toaster position="top-right" reverseOrder={false} />      
       <AuthProvider>
         <AppRoutes />
       </AuthProvider>

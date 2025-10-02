@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createDriver } from "../../modules/driver/services/driver.service";
-import { Toaster, toast } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { DriverState } from "../../modules/driver/models/state.enum";
 import {
   FiUser,
@@ -62,7 +62,7 @@ export default function CreateDriverPage() {
 
   return (
     <div className="grid lg:grid-cols-2 grow">
-      <Toaster position="top-right" />
+      {/** Toaster global en App.tsx */}
       <div className="flex justify-center items-center p-8 lg:p-10 order-2 lg:order-1">
         <div className="card w-full p-8 bg-white rounded-xl shadow-md">
           <form onSubmit={handleSubmit} className="space-y-6">

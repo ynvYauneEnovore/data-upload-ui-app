@@ -53,7 +53,7 @@ export default function LoginForm() {
               </label>
               <input
                 type="text"
-                className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl text-black placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 transition-all duration-200 backdrop-blur-sm"
+                className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 transition-all duration-200 backdrop-blur-sm"
                 placeholder="admin@mail.com"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -76,7 +76,7 @@ export default function LoginForm() {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl text-black placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 transition-all duration-200 backdrop-blur-sm pr-12"
+                  className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 transition-all duration-200 backdrop-blur-sm pr-12"
                   placeholder="Ingresar tu clave"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
